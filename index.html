@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Tanu 🤍</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#a1c4fd,#c2e9fb);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:#333;
+}
+
+/* floating emojis container */
+.flying-emojis{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* floating emoji style */
+.emoji-fly{
+  position:absolute;
+  bottom:-30px;
+  font-size:20px;
+  animation:fly 8s linear infinite;
+  opacity:.7;
+}
+@keyframes fly{
+  to{transform:translateY(-120vh);opacity:0;}
+}
+
+/* card style */
+.card{
+  width:92%;
+  max-width:440px;
+  background:rgba(255,255,255,.8);
+  padding:28px;
+  border-radius:26px;
+  text-align:center;
+  backdrop-filter:blur(8px);
+  box-shadow:0 20px 40px rgba(0,0,0,.1);
+  position:relative;
+  z-index:1;
+}
+
+h1{
+  color:#ff4d6d;
+  margin-bottom:12px;
+}
+p{
+  margin-bottom:10px;
+  line-height:1.5;
+}
+
+img{
+  width:150px;
+  height:150px;
+  object-fit:cover;
+  border-radius:16px;
+  margin:12px auto;
+}
+
+/* buttons */
+.buttons{
+  margin-top:16px;
+  position:relative;
+  height:120px;
+}
+
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  transition:.25s ease;
+}
+
+#yes{
+  background:#ff4d6d;
+  color:white;
+  font-weight:bold;
+}
+
+#no{
+  background:#ffd6e0;
+  color:#444;
+  position:absolute;
+}
+
+/* final screen */
+.final{
+  display:none;
+}
+.final h1{
+  font-size:26px;
+}
+
+/* pulse emoji */
+.pulse{
+  font-size:36px;
+  animation:pulse 1.2s infinite;
+}
+@keyframes pulse{
+  50%{transform:scale(1.15);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="flying-emojis" id="emojis"></div>
+
+<!-- PAGE 1 -->
+<div class="card page active" id="page1">
+  <div class="pulse">💖</div>
+  <h1>Hey Tanu 🙂</h1>
+  <p>Ek chhota sa sawaal hai…</p>
+  <p>Pressure bilkul nahi 😅</p>
+  <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+  <div class="buttons">
+    <button id="yes">Sun lete hain 😌</button>
+    <button id="no">Nahi 😐</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card page" id="page2">
+  <div class="pulse">💛</div>
+  <h1>Thanks Tanvi ❤️</h1>
+  <p>Main zyada cheesy nahi hoon.</p>
+  <p>Bas thoda honest.</p>
+  <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe">
+  <button onclick="nextPage(3)">Aage ➜</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="card page" id="page3">
+  <div class="pulse">💚</div>
+  <h1>Random Thoughts ✨</h1>
+  <p>Mujhe pata hai tumhe surprises thode awkward lagte hain.</p>
+  <p>Par kabhi-kabhi bina expectation wali cheez bhi theek hoti hai.</p>
+  <button onclick="nextPage(4)">Hmm ➜</button>
+</div>
+
+<!-- PAGE 4 (Gallery) -->
+<div class="card page" id="page4">
+  <div class="pulse">💜</div>
+  <h1>Just Calm 🌸</h1>
+  <p>Koi meaning nahi… bas vibes.</p>
+  <div class="gallery" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+    <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e">
+    <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9">
+    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba">
+    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e">
+    <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29">
+  </div>
+  <button onclick="nextPage(5)">Next ➜</button>
+</div>
+
+<!-- PAGE 5 (Proposal) -->
+<div class="card page" id="page5">
+  <div class="pulse">❤️</div>
+  <h1>Will you be mine? 💍</h1>
+  <p>Bas simple feeling share karna hai…</p>
+  <div class="buttons">
+    <button id="yes2">Yes 🤍</button>
+    <button id="no2">No 🙂</button>
+  </div>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="card page final" id="final">
+  <div class="pulse">🎉</div>
+  <h1>Thank you, Tanvi</h1>
+  <p>Chahe jo bhi answer ho,</p>
+  <p>Ye moment hamesha special rahega 💖</p>
+</div>
+
+<script>
+/* Floating emojis */
+const emojisList=['💖','💛','💚','💜','💙','🧡','❤️','💞','💌','💓'];
+const emojisContainer=document.getElementById('emojis');
+
+setInterval(()=>{
+  const e=document.createElement('div');
+  e.className='emoji-fly';
+  e.innerHTML=emojisList[Math.floor(Math.random()*emojisList.length)];
+  e.style.left=Math.random()*100+'vw';
+  e.style.fontSize=15+Math.random()*20+'px';
+  emojisContainer.appendChild(e);
+  setTimeout(()=>e.remove(),8000);
+},400);
+
+/* Page navigation */
+function nextPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+}
+
+/* Yes/No logic page1 */
+let yesScale=1,noScale=1;
+const yes=document.getElementById('yes');
+const no=document.getElementById('no');
+
+no.addEventListener('click',()=>{
+  noScale -= 0.1;
+  yesScale += 0.15;
+  no.style.transform=`scale(${noScale})`;
+  yes.style.transform=`scale(${yesScale})`;
+  no.style.left=Math.random()*140+'px';
+  no.style.top=Math.random()*70+'px';
+});
+
+yes.addEventListener('click',()=>nextPage(2));
+
+/* Yes/No logic page5 (proposal) */
+let yes2Scale=1,no2Scale=1;
+const yes2=document.getElementById('yes2');
+const no2=document.getElementById('no2');
+
+no2.addEventListener('click',()=>{
+  no2Scale -= 0.1;
+  yes2Scale += 0.15;
+  no2.style.transform=`scale(${no2Scale})`;
+  yes2.style.transform=`scale(${yes2Scale})`;
+  no2.style.left=Math.random()*140+'px';
+  no2.style.top=Math.random()*70+'px';
+});
+
+yes2.addEventListener('click',()=>{
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('final').classList.add('active');
+});
+</script>
+
+</body>
+</html>
